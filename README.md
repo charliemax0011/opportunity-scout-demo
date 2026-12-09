@@ -4,6 +4,8 @@ Opportunity Scout helps users find and organize business, freelance and employme
 
 ## Try the demo
 
+**Live website:** [opportunity-scout-demo.vercel.app](https://opportunity-scout-demo.vercel.app)
+
 The hosted demo uses clearly labeled sample listings and stores changes in your browser. It does not connect to a private workspace or send outreach. Live source scans and optional research integrations are available in the local application when configured.
 
 ## Run locally

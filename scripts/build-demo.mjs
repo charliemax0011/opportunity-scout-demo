@@ -1,0 +1,16 @@
+import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {services,stages,types,defaultSettings} from '../lib/domain.mjs';
+import {sourceInfo,unsupported} from '../lib/sources.mjs';
+const output=new URL('../dist-demo/',import.meta.url);
+await rm(output,{recursive:true,force:true});
+await mkdir(new URL('assets/',output),{recursive:true});
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const write=(p,s)=>writeFile(new URL(p,output),s);
+let html=await read('web/index.html');
+html=html.replace('<title>Opportunity Scout</title>','<title>Opportunity Scout Demo</title>').replace('<script defer src="/assets/scout.js"></script>','<script defer src="/assets/demo.js"></script><script defer src="/assets/scout.js"></script>').replace('Private workspace<br><small>Manual outreach only</small>','Public demo<br><small>Sample data only</small>').replace('Public posting evidence · Private workspace','Sample postings · Browser-only demo').replace('<main id="main"','<div class="demo-notice" role="note"><strong>Opportunity Scout Demo</strong> — Sample listings for demonstration. No live scans or external integrations.</div><main id="main"');
+let app=await read('web/app.js');
+app=app.replace("async function request(path,method='GET',data){","async function request(path,method='GET',data){\n  if(window.scoutDemoRequest)return window.scoutDemoRequest(path,method,data);").replace("location.href='/api/export?'+p;","window.scoutDemoExport(p);").replace('Real source activity and outcomes','Sample scan activity and outcomes').replace('Open the private Site from your ChatGPT workspace and reload.','Reload the demo to try again.').replace('test real retrieval','review sample source coverage').replace('A background scheduler is available.','A background scheduler is available.').replace('Requires a separately running scheduler. Manual scans are available.','Not available in the public demo.').replace('Research with ChatGPT Work','Research workspace').replace('Use ChatGPT Work for optional research and import the evidence here.','Optional research is available in the local application.').replace("const pages={overview:","const pages={overview:");
+await write('index.html',html);
+await write('assets/scout.css',(await read('web/styles.css'))+'\n.demo-notice{margin:16px 24px 0;padding:10px 14px;border:1px solid #c9d9eb;background:#edf5ff;color:#183d65;border-radius:8px;font-size:13px}');
+await write('assets/scout.js',app);
+await write('assets/demo.js','const demoMetadata = '+JSON.stringify({services,stages,types,defaultSettings,sourceInfo,unsupported})+';\n'+await read('web/demo.js'));

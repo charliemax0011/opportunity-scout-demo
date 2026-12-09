@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Opportunity Scout</title>
+<link rel="stylesheet" href="/assets/scout.css">
+<script defer src="/assets/scout.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<aside id="sidebar">
+  <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><span>Opportunity Scout<small>DISCOVERY WORKSPACE</small></span></a>
+  <nav id="nav" aria-label="Workspace"></nav>
+  <footer class="side-foot"><span class="live-dot"></span><div>Private workspace<br><small>Manual outreach only</small></div></footer>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="top-path"><span>Workspace</span><span class="sep">/</span><strong id="breadcrumb">Overview</strong></div><button type="button" class="button primary" id="top-scan" disabled>Open scan controls</button></header>
+  <main id="main" tabindex="-1"><div class="loading" role="status">Loading workspace…</div></main>
+  <footer class="page-foot"><span>OPPORTUNITY SCOUT</span><span>Public posting evidence · Private workspace</span></footer>
+</div>
+<dialog id="detail" aria-label="Opportunity or scan details"><div id="detail-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
